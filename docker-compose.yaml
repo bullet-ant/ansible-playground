@@ -1,0 +1,9 @@
+services:
+  remote_server:
+    build: .
+    container_name: remote_server
+    ports:
+      - "2222:22"
+    volumes:
+      - ./.ssh:/home/admin/.ssh
+    command: ["/usr/sbin/sshd", "-D"]
